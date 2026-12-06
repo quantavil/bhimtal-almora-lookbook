@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Bhimtal &amp; Almora · 9-Look Couple Winter Lookbook (Myntra + Savana)</title>
+  <style>
+    :root {
+      --bg: #0c0d10;
+      --surface: #14161b;
+      --surface-2: #1c1f27;
+      --surface-3: #232732;
+      --border: #282c36;
+      --text: #f3f1ec;
+      --muted: #9da4b2;
+      --gold: #d9b678;
+      --gold-soft: rgba(217, 182, 120, 0.14);
+      --him: #7aa7e0;
+      --him-soft: rgba(122, 167, 224, 0.14);
+      --her: #e096a8;
+      --her-soft: rgba(224, 150, 168, 0.14);
+      --ok: #68c48c;
+      --ok-soft: rgba(104, 196, 140, 0.14);
+      --warn: #e0a65c;
+      --warn-soft: rgba(224, 166, 92, 0.14);
+      --radius: 16px;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0;
+      background: var(--bg); color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+      line-height: 1.5;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+
+    .wrap { max-width: 1320px; margin: 0 auto; padding: 20px 16px 72px; }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(145deg, #171920 0%, #111318 65%, #19161b 100%);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px 22px;
+      margin-bottom: 18px;
+    }
+    .eyebrow {
+      font-size: 11px; font-weight: 700; letter-spacing: .12em;
+      text-transform: uppercase; color: var(--gold); margin-bottom: 8px;
+    }
+    h1 {
+      margin: 0 0 8px; font-size: clamp(22px, 4vw, 34px);
+      line-height: 1.15; letter-spacing: -.02em;
+    }
+    .subtitle { margin: 0 0 18px; color: var(--muted); font-size: 14px; max-width: 820px; }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .stat-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+    .stat-k { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+    .stat-v { font-size: 20px; font-weight: 700; margin-top: 2px; color: var(--text); }
+    .stat-s { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+
+    /* Controls Bar */
+    .controls-sticky {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(12, 13, 16, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      margin: 0 -16px 20px;
+      padding: 12px 16px;
+    }
+    .controls-inner {
+      max-width: 1320px; margin: 0 auto;
+      display: flex; flex-wrap: wrap; gap: 10px;
+      align-items: center; justify-content: space-between;
+    }
+    .pill-row {
+      display: flex; gap: 8px;
+      overflow-x: auto; -webkit-overflow-scrolling: touch;
+      scrollbar-width: none; max-width: 100%;
+      padding-bottom: 2px;
+    }
+    .pill-row::-webkit-scrollbar { display: none; }
+    .tab-btn {
+      flex: 0 0 auto;
+      background: var(--surface-2);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 12.5px; font-weight: 600;
+      cursor: pointer; transition: all .16s ease;
+      white-space: nowrap;
+    }
+    .tab-btn:hover { color: var(--text); border-color: #3d4352; }
+    .tab-btn.active {
+      background: var(--gold-soft);
+      color: var(--gold);
+      border-color: rgba(217, 182, 120, 0.55);
+    }
+    .tab-btn.active-him {
+      background: var(--him-soft); color: var(--him);
+      border-color: rgba(122, 167, 224, 0.55);
+    }
+    .tab-btn.active-her {
+      background: var(--her-soft); color: var(--her);
+      border-color: rgba(224, 150, 168, 0.55);
+    }
+
+    /* Couple Looks Stack */
+    .looks-stack { display: flex; flex-direction: column; gap: 22px; }
+    .couple-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+    }
+    .couple-head {
+      padding: 16px 20px;
+      background: linear-gradient(90deg, rgba(122,167,224,0.06), rgba(217,182,120,0.05), rgba(224,150,168,0.06));
+      border-bottom: 1px solid var(--border);
+      display: flex; flex-wrap: wrap; gap: 10px;
+      align-items: center; justify-content: space-between;
+    }
+    .couple-head-left { display: flex; flex-direction: column; gap: 4px; }
+    .look-num-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .look-tag {
+      font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em;
+      padding: 3px 9px; border-radius: 999px;
+      background: var(--gold-soft); color: var(--gold); border: 1px solid rgba(217,182,120,.35);
+    }
+    .look-tag.upgraded { background: var(--ok-soft); color: var(--ok); border-color: rgba(104,196,140,.35); }
+    .look-tag.newlook { background: var(--her-soft); color: var(--her); border-color: rgba(224,150,168,.35); }
+    .couple-title { margin: 0; font-size: clamp(17px, 2.3vw, 22px); font-weight: 700; }
+    .couple-occ { font-size: 13px; color: var(--muted); }
+    .couple-head-right {
+      display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+    }
+    .couple-budget {
+      background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: 10px; padding: 6px 12px; font-size: 13px; font-weight: 700;
+    }
+    .couple-harmony {
+      padding: 11px 20px;
+      background: #121419;
+      border-bottom: 1px solid var(--border);
+      font-size: 13px; color: #d6d9e0;
+    }
+    .couple-harmony strong { color: var(--gold); }
+
+    /* Split Columns inside Couple Card */
+    .split-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .split-grid.single-col { grid-template-columns: 1fr; }
+    .person-col {
+      padding: 18px;
+      display: flex; flex-direction: column; gap: 14px;
+    }
+    .person-col.him { border-right: 1px solid var(--border); }
+    .split-grid.single-col .person-col.him { border-right: none; }
+
+    .person-banner {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding-bottom: 10px; border-bottom: 1px solid var(--border);
+    }
+    .person-pill {
+      font-size: 11.5px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase;
+      padding: 4px 10px; border-radius: 999px;
+    }
+    .pill-him { background: var(--him-soft); color: var(--him); }
+    .pill-her { background: var(--her-soft); color: var(--her); }
+    .person-subtotal { font-size: 13px; font-weight: 700; color: var(--text); }
+
+    /* Look Visual */
+    .visual-box {
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #090a0d;
+      border: 1px solid var(--border);
+      aspect-ratio: 3 / 4;
+      max-height: 460px;
+      width: 100%;
+    }
+    .visual-box img {
+      width: 100%; height: 100%;
+      object-fit: cover; object-position: top center;
+      display: block; cursor: zoom-in;
+      transition: transform .25s ease;
+    }
+    .visual-box img:hover { transform: scale(1.02); }
+    .zoom-chip {
+      position: absolute; bottom: 10px; right: 10px;
+      background: rgba(12,13,16,0.78); color: #fff;
+      font-size: 11px; padding: 4px 9px; border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.15);
+      pointer-events: none;
+    }
+
+    /* Editorial Moodboard fallback when image model hit 429 quota */
+    .moodboard-box {
+      border-radius: 14px;
+      border: 1px dashed #3a404f;
+      background: linear-gradient(155deg, #161821 0%, #111319 100%);
+      padding: 18px;
+      display: flex; flex-direction: column; justify-content: space-between;
+      gap: 14px; min-height: 290px;
+    }
+    .mb-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .mb-badge {
+      font-size: 11px; font-weight: 600;
+      padding: 4px 9px; border-radius: 999px;
+      background: var(--warn-soft); color: var(--warn);
+      border: 1px solid rgba(224,166,92,.35);
+    }
+    .swatch-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .swatch {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: 999px; padding: 4px 10px 4px 5px; font-size: 11.5px;
+    }
+    .swatch-dot { width: 14px; height: 14px; border-radius: 50%; border: 1px solid rgba(255,255,255,.25); }
+    .mb-layers { display: flex; flex-direction: column; gap: 6px; font-size: 12.5px; color: #d1d5df; }
+    .mb-layers div { background: rgba(255,255,255,.03); padding: 7px 10px; border-radius: 8px; border-left: 3px solid var(--gold); }
+
+    .style-note { font-size: 13px; color: #cfd3dd; margin: 0; }
+    .footwear-note {
+      font-size: 12px; color: var(--muted);
+      background: var(--surface-2); border: 1px solid var(--border);
+      padding: 8px 11px; border-radius: 10px;
+    }
+
+    /* Product Chips */
+    .chips-list { display: flex; flex-direction: column; gap: 8px; }
+    .item-chip {
+      display: flex; flex-direction: column; gap: 4px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      transition: border-color .15s ease, transform .15s ease;
+    }
+    .item-chip:hover { border-color: var(--gold); transform: translateY(-1px); }
+    .chip-top {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      font-size: 11.5px; color: var(--muted);
+    }
+    .chip-role { font-weight: 700; color: var(--gold); text-transform: uppercase; letter-spacing: .04em; }
+    .chip-name { font-size: 13.5px; font-weight: 600; color: var(--text); }
+    .chip-bottom {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px;
+      font-size: 12px; color: var(--muted);
+    }
+    .chip-badges { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+    .mini-pill {
+      font-size: 10.5px; font-weight: 600; padding: 2px 7px; border-radius: 6px;
+      background: var(--surface-3); color: #d9dde6;
+    }
+    .mini-pill.bag { background: var(--ok-soft); color: var(--ok); }
+    .mini-pill.wish { background: var(--him-soft); color: var(--him); }
+    .mini-pill.score { background: var(--gold-soft); color: var(--gold); }
+    .chip-price { font-size: 13.5px; font-weight: 700; color: var(--text); }
+
+    /* Audit Table Section */
+    .audit-section {
+      margin-top: 32px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px;
+    }
+    .audit-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 14px; }
+    .audit-head h2 { margin: 0; font-size: 20px; }
+    .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 780px; }
+    th, td { padding: 10px 10px; text-align: left; border-bottom: 1px solid var(--border); }
+    th { font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); background: var(--surface-2); }
+    tr:hover td { background: rgba(255,255,255,.02); }
+    .store-badge { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; }
+    .store-myntra { background: var(--him-soft); color: var(--him); }
+    .store-savana { background: var(--her-soft); color: var(--her); }
+
+    /* Lightbox */
+    .lightbox {
+      display: none; position: fixed; inset: 0; z-index: 999;
+      background: rgba(6, 7, 10, 0.92);
+      align-items: center; justify-content: center; padding: 16px;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox-inner { position: relative; max-width: 92vw; max-height: 90vh; text-align: center; }
+    .lightbox-inner img { max-width: 100%; max-height: 82vh; border-radius: 12px; object-fit: contain; }
+    .lightbox-cap { margin-top: 10px; font-size: 13.5px; color: var(--text); }
+    .lightbox-close {
+      position: fixed; top: 16px; right: 16px;
+      width: 40px; height: 40px; border-radius: 50%;
+      background: var(--surface-2); color: #fff; border: 1px solid var(--border);
+      font-size: 20px; cursor: pointer;
+    }
+
+    /* Mobile Optimization */
+    @media (max-width: 820px) {
+      .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .split-grid { grid-template-columns: 1fr; }
+      .person-col.him { border-right: none; border-bottom: 1px solid var(--border); }
+      .couple-head { padding: 14px 16px; }
+      .person-col { padding: 14px 16px; }
+      .visual-box { max-height: 520px; }
+    }
+    @media (max-width: 480px) {
+      .wrap { padding: 12px 10px 64px; }
+      .hero { padding: 16px 14px; border-radius: 16px; }
+      .controls-sticky { margin: 0 -10px 14px; padding: 10px; }
+      .tab-btn { padding: 7px 12px; font-size: 12px; }
+      .stat-v { font-size: 17px; }
+    }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <div class="eyebrow">Bhimtal &amp; Almora · December Couple Capsule · Myntra (Him) + Savana (Her)</div>
+      <h1>9-Look Coordinated Couple Winter Lookbook</h1>
+      <p class="subtitle">
+        Merged mobile-friendly wardrobe pairing <strong>His Myntra Edit</strong> (5'10", athletic, fair, oval face, Size L / 32 / UK 8) with <strong>Her Savana Edit</strong> (5'6", 63 kg, 30" waist, 18" shoulders, luminous fair complexion, straight ash-brown hair, heart face). Looks 2 &amp; 6 have been replaced with upgraded quiet-luxury &amp; golden-hour outfits, plus new Looks 7–9 added.
+      </p>
+      <div class="stats-grid" id="statsGrid"></div>
+    </header>
+
+    <div class="controls-sticky">
+      <div class="controls-inner">
+        <div class="pill-row" id="viewPills">
+          <button class="tab-btn active" onclick="setView('couple', this)">Couple View (9 Looks)</button>
+          <button class="tab-btn" onclick="setView('him', this)">His Myntra Edit</button>
+          <button class="tab-btn" onclick="setView('her', this)">Her Savana Edit</button>
+          <button class="tab-btn" onclick="setView('audit', this)">All Items &amp; Wishlists</button>
+        </div>
+        <div class="pill-row" id="filterPills">
+          <button class="tab-btn active" onclick="setFilter('all', this)">All 9 Looks</button>
+          <button class="tab-btn" onclick="setFilter('upgraded', this)">Replaced (2 &amp; 6)</button>
+          <button class="tab-btn" onclick="setFilter('new', this)">New (7–9)</button>
+          <button class="tab-btn" onclick="setFilter('evening', this)">Dates &amp; Evenings</button>
+          <button class="tab-btn" onclick="setFilter('day', this)">Lakes &amp; Trails</button>
+        </div>
+      </div>
+    </div>
+
+    <main class="looks-stack" id="looksStack"></main>
+
+    <section class="audit-section" id="auditSection">
+      <div class="audit-head">
+        <h2>Complete Product Audit · Myntra &amp; Savana Wishlists</h2>
+        <div class="pill-row">
+          <button class="tab-btn active" onclick="filterTable('all', this)">All Products</button>
+          <button class="tab-btn" onclick="filterTable('Myntra', this)">His Myntra</button>
+          <button class="tab-btn" onclick="filterTable('Savana', this)">Her Savana</button>
+          <button class="tab-btn" onclick="filterTable('Bag', this)">In Bag</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Store</th>
+              <th>Look(s)</th>
+              <th>Product</th>
+              <th>Size</th>
+              <th>Material</th>
+              <th>Rating</th>
+              <th>Score</th>
+              <th>Price</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="auditBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <div class="lightbox" id="lightbox" onclick="closeLb()">
+    <button class="lightbox-close" onclick="closeLb()" aria-label="Close">&times;</button>
+    <div class="lightbox-inner" onclick="event.stopPropagation()">
+      <img id="lbImg" src="" alt="" />
+      <div class="lightbox-cap" id="lbCap"></div>
+    </div>
+  </div>
+
+  <script>
+    const DATA = {"MYNTRA": {"m_olive_cord": {"store": "Myntra", "role": "Jacket", "name": "Allen Solly Olive Cotton Corduroy Tailored Jacket", "size": "L", "mat": "100% Cotton Shell", "rate": "4.62★ (252)", "score": 9.5, "price": 1599, "status": "Bag + Wishlist", "url": "https://www.myntra.com/37387461"}, "m_black_turtle": {"store": "Myntra", "role": "Base Knit", "name": "Mast & Harbour Black Ribbed Turtleneck", "size": "L", "mat": "100% Cotton", "rate": "4.64★ (22)", "score": 9.4, "price": 1186, "status": "Bag + Wishlist", "url": "https://www.myntra.com/46227572"}, "m_brown_chinos": {"store": "Myntra", "role": "Chinos", "name": "U.S. Polo Assn. Brown Slim Fit Chinos", "size": "32", "mat": "98% Cotton, 2% Spandex", "rate": "4.53★ (53)", "score": 9.2, "price": 1748, "status": "Bag + Wishlist", "url": "https://www.myntra.com/42077429"}, "m_teak_boots": {"store": "Myntra", "role": "Boots", "name": "Teakwood Leathers Brown Suede Chelsea Boots", "size": "UK 8", "mat": "Genuine Suede Leather", "rate": "4.35★ (285)", "score": 9.1, "price": 1687, "status": "Bag + Wishlist", "url": "https://www.myntra.com/30504456"}, "m_suede_bomber": {"store": "Myntra", "role": "Jacket", "name": "CAHOOT Brown Suede Zip Bomber Jacket", "size": "L", "mat": "Polyester Suede Shell", "rate": "4.27★ (349)", "score": 8.8, "price": 1999, "status": "Wishlist", "url": "https://www.myntra.com/37944938"}, "m_fc_cream": {"store": "Myntra", "role": "Sweater", "name": "French Connection Cream Spread Collar Sweater", "size": "L", "mat": "80% Acrylic, 20% Wool", "rate": "4.47★ (34)", "score": 9.1, "price": 1224, "status": "Wishlist", "url": "https://www.myntra.com/41828756"}, "m_beige_chinos": {"store": "Myntra", "role": "Chinos", "name": "H&M Relaxed Fit Cotton Twill Chinos (Beige)", "size": "32", "mat": "100% Cotton Twill", "rate": "4.55★ (58)", "score": 9.5, "price": 1819, "status": "Wishlist", "url": "https://www.myntra.com/42039369"}, "m_tan_desert": {"store": "Myntra", "role": "Boots", "name": "Red Tape Tan Leather Lace-Up Desert Boots", "size": "UK 8", "mat": "Genuine Leather Upper", "rate": "4.36★ (219)", "score": 9.0, "price": 1738, "status": "Wishlist", "url": "https://www.myntra.com/42826048"}, "m_xyxx_canvas": {"store": "Myntra", "role": "Jacket", "name": "XYXX Brown Corduroy-Collar Canvas Jacket", "size": "L", "mat": "100% Cotton Canvas", "rate": "4.33★ (181)", "score": 9.3, "price": 2798, "status": "Wishlist", "url": "https://www.myntra.com/48452789"}, "m_ether_johnny": {"store": "Myntra", "role": "Sweater", "name": "ether Off-White Johnny Cable-Knit Pullover", "size": "L", "mat": "100% Cotton", "rate": "4.34★ (62)", "score": 9.4, "price": 989, "status": "Wishlist", "url": "https://www.myntra.com/33511175"}, "m_olive_denim": {"store": "Myntra", "role": "Jacket", "name": "Allen Solly Olive Pure Cotton Denim Jacket", "size": "L", "mat": "100% Cotton", "rate": "4.48★ (102)", "score": 9.5, "price": 1599, "status": "Wishlist", "url": "https://www.myntra.com/37905142"}, "m_beige_flannel": {"store": "Myntra", "role": "Mid Layer", "name": "THE BEAR HOUSE Beige Pure Cotton Flannel Shirt", "size": "42", "mat": "100% Cotton Flannel", "rate": "4.50★ (280)", "score": 9.5, "price": 1092, "status": "Wishlist", "url": "https://www.myntra.com/27631072"}, "m_cream_henley": {"store": "Myntra", "role": "Base Layer", "name": "Imsa Moda Cream Long-Sleeve Cotton Henley", "size": "L", "mat": "Pure Cotton", "rate": "4.31★ (20.8k)", "score": 9.1, "price": 281, "status": "Wishlist", "url": "https://www.myntra.com/42281182"}, "m_olive_cargo": {"store": "Myntra", "role": "Trousers", "name": "Allen Solly Olive Cotton Cargo Chinos", "size": "32", "mat": "100% Cotton", "rate": "4.41★ (58)", "score": 9.2, "price": 1128, "status": "Wishlist", "url": "https://www.myntra.com/44102956"}, "m_taupe_boots": {"store": "Myntra", "role": "Boots", "name": "Red Tape Taupe Leather Chelsea Boots", "size": "UK 8", "mat": "Genuine Leather Upper", "rate": "4.49★ (160)", "score": 9.3, "price": 1738, "status": "Wishlist", "url": "https://www.myntra.com/43434792"}, "m_plaid_shacket": {"store": "Myntra", "role": "Shacket", "name": "The Souled Store Cream & Brown Plaid Shacket", "size": "L", "mat": "100% Cotton", "rate": "4.35★ (20)", "score": 9.2, "price": 1749, "status": "Wishlist", "url": "https://www.myntra.com/40591031"}, "m_forest_knit": {"store": "Myntra", "role": "Sweater", "name": "Jack & Jones Forest Green Ribbed Sweater", "size": "L", "mat": "100% Cotton Knit", "rate": "4.26★ (69)", "score": 9.1, "price": 1823, "status": "Wishlist", "url": "https://www.myntra.com/23763002"}, "m_black_jeans": {"store": "Myntra", "role": "Jeans", "name": "Snitch Black Straight-Fit Pure Cotton Jeans", "size": "32", "mat": "100% Cotton Denim", "rate": "4.31★ (285)", "score": 9.3, "price": 1379, "status": "Wishlist", "url": "https://www.myntra.com/36913587"}, "m_kc_beige_boots": {"store": "Myntra", "role": "Boots", "name": "Kenneth Cole Beige Textured Leather Desert Boots", "size": "UK 8", "mat": "Genuine Leather", "rate": "4.69★ (83)", "score": 9.6, "price": 2799, "status": "Wishlist", "url": "https://www.myntra.com/38283491"}, "m_burgundy_knit": {"store": "Myntra", "role": "Sweater", "name": "Snitch Burgundy Solid 100% Cotton Pullover", "size": "L", "mat": "100% Cotton", "rate": "4.27★ (30)", "score": 9.1, "price": 1253, "status": "Wishlist", "url": "https://www.myntra.com/38263705"}, "m_kc_black_boots": {"store": "Myntra", "role": "Boots", "name": "Kenneth Cole Black Leather Chelsea Boots", "size": "UK 8", "mat": "Genuine Leather", "rate": "4.37★ (545)", "score": 9.5, "price": 3519, "status": "Wishlist", "url": "https://www.myntra.com/31946834"}, "m_blue_denim": {"store": "Myntra", "role": "Jacket", "name": "Allen Solly Blue Pure Cotton Denim Jacket", "size": "L", "mat": "100% Cotton Denim", "rate": "4.39★ (123)", "score": 9.4, "price": 1599, "status": "Wishlist", "url": "https://www.myntra.com/37905145"}, "m_oatmeal_cable": {"store": "Myntra", "role": "Sweater", "name": "Thomas Scott Oatmeal Cable-Knit Pure Cotton Sweater", "size": "L", "mat": "100% Cotton", "rate": "4.44★ (657)", "score": 9.5, "price": 1082, "status": "Wishlist", "url": "https://www.myntra.com/36929626"}, "m_rust_overshirt": {"store": "Myntra", "role": "Overshirt", "name": "LOCOMOTIVE Rust Textured Utility Cotton Overshirt", "size": "42", "mat": "100% Cotton", "rate": "4.50★ (40)", "score": 9.3, "price": 839, "status": "Wishlist", "url": "https://www.myntra.com/28221656"}, "m_black_overcoat": {"store": "Myntra", "role": "Overcoat", "name": "Status Quo Black High-Neck Tailored Longline Overcoat", "size": "L", "mat": "Polyester Tailored Shell", "rate": "4.39★ (655)", "score": 9.0, "price": 3519, "status": "Wishlist", "url": "https://www.myntra.com/45210667"}}, "SAVANA": {"s_burg_pea": {"store": "Savana", "role": "Coat", "name": "Button Pea Coat (Burgundy)", "size": "L", "mat": "Faux Wool Blend", "rate": "4.97★ (129)", "score": 9.4, "price": 1946, "status": "Bag + Wishlist", "url": "https://www.savana.com/details/button-pea-coat-2344492"}, "s_cable_dress": {"store": "Savana", "role": "Knit Dress", "name": "Cable Square Neck A-line Mini Knit Dress (Beige)", "size": "L", "mat": "Viscose Knit", "rate": "4.73★ (11)", "score": 9.1, "price": 1611, "status": "Bag + Wishlist", "url": "https://www.savana.com/details/cable-square-neck-a-line-mini-knit-dress-2419202"}, "s_plaid_scarf": {"store": "Savana", "role": "Scarf", "name": "Classic Plaid Fringe Scarf (Khaki)", "size": "One-Size", "mat": "Faux Wool Blend", "rate": "4.92★ (198)", "score": 9.1, "price": 345, "status": "Bag + Wishlist", "url": "https://www.savana.com/details/classic-plaid-fringe-scarf-2023842"}, "s_bow_saddle": {"store": "Savana", "role": "Bag", "name": "Bow Saddle Shoulder Bag (Brown)", "size": "One-Size", "mat": "Matte PU", "rate": "5.0★ (308)", "score": 9.5, "price": 594, "status": "Bag + Wishlist", "url": "https://www.savana.com/details/bow-saddle-shoulder-bag-2162542"}, "s_champ_coat": {"store": "Savana", "role": "Overcoat", "name": "Belted Overcoat (Champagne)", "size": "XL", "mat": "Faux Wool Blend", "rate": "4.87★ (39)", "score": 9.2, "price": 2472, "status": "Wishlist", "url": "https://www.savana.com/details/belted-overcoat-2034942"}, "s_bow_beige": {"store": "Savana", "role": "Knit Top", "name": "Bow Knit Pullover (Beige)", "size": "L", "mat": "Viscose Rib Knit", "rate": "4.95★ (89)", "score": 9.4, "price": 903, "status": "Wishlist", "url": "https://www.savana.com/details/bow-knit-pullover-2376932"}, "s_visc_beige": {"store": "Savana", "role": "Trousers", "name": "Straight Leg Pants (Beige)", "size": "XL (31.1\" waist)", "mat": "Viscose Twill Woven", "rate": "4.90★ (10)", "score": 9.3, "price": 903, "status": "Wishlist", "url": "https://www.savana.com/details/straight-leg-pants-2244522"}, "s_white_bowbag": {"store": "Savana", "role": "Bag", "name": "Bow Shoulder Bag (White)", "size": "One-Size", "mat": "Matte PU", "rate": "5.0★ (365)", "score": 9.4, "price": 517, "status": "Wishlist", "url": "https://www.savana.com/details/bow-shoulder-bag-1902992"}, "s_khaki_trench": {"store": "Savana", "role": "Trench Coat", "name": "Belted Trench Coat (Khaki)", "size": "L", "mat": "Twill Woven", "rate": "5.0★ (128)", "score": 9.5, "price": 2490, "status": "Bag + Wishlist", "url": "https://www.savana.com/details/belted-trench-coat-1994832"}, "s_lace_black": {"store": "Savana", "role": "Base Top", "name": "Lace-trimmed Top (Black)", "size": "L", "mat": "Cotton Rib Jersey", "rate": "4.97★ (407)", "score": 9.6, "price": 790, "status": "Bag + Wishlist", "url": "https://www.savana.com/details/lace-trimmed-top-2043472"}, "s_black_jeans": {"store": "Savana", "role": "Jeans", "name": "High Waist Straight Leg Jeans (Washed Black)", "size": "31(L)", "mat": "Cotton Mix Denim", "rate": "4.96★ (1,401)", "score": 9.6, "price": 1341, "status": "Bag + Wishlist", "url": "https://www.savana.com/details/high-waist-straight-leg-jeans-1814192"}, "s_camel_scarf": {"store": "Savana", "role": "Scarf", "name": "Old Money Fringe Scarf (Camel)", "size": "One-Size", "mat": "Faux Wool Blend", "rate": "5.0★ (323)", "score": 9.4, "price": 590, "status": "Wishlist", "url": "https://www.savana.com/details/old-money-fringe-scarf-2026872"}, "s_oversized_denim": {"store": "Savana", "role": "Jacket", "name": "Drop Shoulders Vintage Washed Denim Jacket", "size": "M (45.7\" bust)", "mat": "100% Cotton Denim", "rate": "4.96★ (55)", "score": 9.6, "price": 1990, "status": "Wishlist", "url": "https://www.savana.com/details/drop-shoulders-vintage-washed-oversized-denim-jacket-2044862"}, "s_blue_cardigan": {"store": "Savana", "role": "Cardigan", "name": "Contrast Knit Cardigan (Blue-Brown)", "size": "M", "mat": "Viscose Flat Knit", "rate": "4.95★ (80)", "score": 9.5, "price": 1521, "status": "Wishlist", "url": "https://www.savana.com/details/contrast-knit-cardigan-2318922"}, "s_white_tee": {"store": "Savana", "role": "Base Tee", "name": "Pullover T-Shirt (White)", "size": "M", "mat": "Viscose Knit", "rate": "4.96★ (225)", "score": 9.3, "price": 667, "status": "Bag + Wishlist", "url": "https://www.savana.com/details/pullover-t-shirt-1633112"}, "s_offwhite_jeans": {"store": "Savana", "role": "Jeans", "name": "High Waist Off White Wide Leg Jeans", "size": "L", "mat": "Cotton Denim", "rate": "5.0★ (60)", "score": 9.6, "price": 1436, "status": "Wishlist", "url": "https://www.savana.com/details/high-waist-off-white-wide-leg-jeans-2282892"}, "s_fedora": {"store": "Savana", "role": "Hat", "name": "Solid Fedora Hat (Burgundy)", "size": "One-Size", "mat": "Cotton Twill", "rate": "4.96★ (948)", "score": 9.3, "price": 269, "status": "Wishlist", "url": "https://www.savana.com/details/solid-fedora-hat-1652382"}, "s_brown_biker": {"store": "Savana", "role": "Coat", "name": "Asymmetric Notch Collar Biker Pea Coat (Brown)", "size": "XL (17.7\" shldr)", "mat": "Faux Wool Blend", "rate": "4.97★ (64)", "score": 9.4, "price": 2290, "status": "Wishlist", "url": "https://www.savana.com/details/asymmetric-notch-collar-straight-sleeve-biker-pea-coat-2413452"}, "s_pink_blouse": {"store": "Savana", "role": "Shirt", "name": "100% Cotton Placket Blouse (Light Pink)", "size": "M", "mat": "100% Cotton", "rate": "5.0★ (84)", "score": 9.7, "price": 1190, "status": "Wishlist", "url": "https://www.savana.com/details/100-cotton-placket-blouse-2106272"}, "s_dark_skirt": {"store": "Savana", "role": "Skirt", "name": "High Waist Dark Wash Denim A-Line Skirt", "size": "L", "mat": "Cotton Denim", "rate": "4.88★ (17)", "score": 9.3, "price": 1590, "status": "Wishlist", "url": "https://www.savana.com/details/high-waist-vintage-dark-wash-contrast-stitching-denim-a-line-skirt-2467502"}, "s_cocoon_burg": {"store": "Savana", "role": "Overcoat", "name": "Belted Notch Collar Cocoon Overcoat (Burgundy)", "size": "XL", "mat": "Faux Wool Blend", "rate": "5.0★ (139)", "score": 9.5, "price": 2241, "status": "Wishlist", "url": "https://www.savana.com/details/belted-notch-collar-straight-sleeve-cocoon-overcoat-2040082"}, "s_mermaid_skirt": {"store": "Savana", "role": "Skirt", "name": "Dark Wash Contrast-Stitch Denim Mermaid Skirt", "size": "L (29.9\" waist)", "mat": "Cotton Denim", "rate": "4.95★ (77)", "score": 9.4, "price": 1266, "status": "Wishlist", "url": "https://www.savana.com/details/high-waist-dark-wash-contrast-stitching-denim-mermaid-skirt-2356432"}, "s_red_scarf": {"store": "Savana", "role": "Scarf", "name": "Mikasa Style Solid Scarf (Red)", "size": "One-Size", "mat": "Brushed Jersey", "rate": "4.97★ (985)", "score": 9.5, "price": 693, "status": "Wishlist", "url": "https://www.savana.com/details/mikasa-style-solid-scarf-1490152"}, "s_blue_trucker": {"store": "Savana", "role": "Jacket", "name": "Denim Trucker Jacket (Blue)", "size": "L (48.8\" bust)", "mat": "100% Cotton Denim", "rate": "5.0★ (782)", "score": 9.8, "price": 1611, "status": "Wishlist", "url": "https://www.savana.com/details/denim-trucker-jacket-1424872"}, "s_jacquard_knit": {"store": "Savana", "role": "Sweater", "name": "Jacquard V-Neck Dropped-Shoulder Pullover", "size": "M", "mat": "Viscose Jacquard", "rate": "4.97★ (43)", "score": 9.5, "price": 1390, "status": "Wishlist", "url": "https://www.savana.com/details/jacquard-v-neck-dropped-shoulder-sleeve-knit-pullover-2430712"}, "s_washed_black": {"store": "Savana", "role": "Jeans", "name": "High Waist Washed Black Straight Leg Jeans", "size": "L (30.3\" waist)", "mat": "100% Cotton Denim", "rate": "4.97★ (243)", "score": 9.7, "price": 1192, "status": "Wishlist", "url": "https://www.savana.com/details/high-waist-washed-black-straight-leg-jeans-2097402"}, "s_denim_tote": {"store": "Savana", "role": "Bag", "name": "Round Totes Bag with Free Charm (Light Blue)", "size": "One-Size", "mat": "Denim", "rate": "4.92★ (51)", "score": 9.2, "price": 599, "status": "Wishlist", "url": "https://www.savana.com/details/round-totes-bag-with-free-charm-2325082"}, "s_emb_denim": {"store": "Savana", "role": "Jacket", "name": "Vintage Dark Wash Embroidered Denim Jacket", "size": "L (40.9\" bust)", "mat": "100% Cotton Denim", "rate": "4.97★ (76)", "score": 9.6, "price": 1672, "status": "Wishlist", "url": "https://www.savana.com/details/vintage-dark-wash-embroidered-denim-trucker-jacket-2357882"}, "s_crochet_pink": {"store": "Savana", "role": "Knit Top", "name": "Crochet V-Neck Straight Sleeve Knit Top (Dusty Pink)", "size": "L", "mat": "Viscose Crochet", "rate": "4.94★ (25+)", "score": 9.3, "price": 1161, "status": "Wishlist", "url": "https://www.savana.com/details/crochet-v-neck-straight-sleeve-knit-top-2370252"}, "s_med_skirt": {"store": "Savana", "role": "Skirt", "name": "High Waist Medium Wash Button Denim A-Line Skirt", "size": "XL (31.1\" waist)", "mat": "Cotton Denim", "rate": "5.0★ (11)", "score": 9.4, "price": 1267, "status": "Wishlist", "url": "https://www.savana.com/details/high-waist-medium-wash-button-denim-a-line-skirt-2419942"}, "s_heart_shawl": {"store": "Savana", "role": "Shawl", "name": "Heart Shawl (Grey-Pink / Beige-Red)", "size": "One-Size", "mat": "Flat Knit", "rate": "5.0★ (560)", "score": 9.4, "price": 1190, "status": "Wishlist", "url": "https://www.savana.com/details/heart-shawls-2329442"}, "s_black_overcoat": {"store": "Savana", "role": "Overcoat", "name": "Tailored Black Overcoat", "size": "L (40.2\" bust)", "mat": "Flat Woven Shell", "rate": "4.95★ (560)", "score": 9.5, "price": 1990, "status": "Wishlist", "url": "https://www.savana.com/details/overcoat-1496582"}, "s_bow_red": {"store": "Savana", "role": "Knit Top", "name": "Bow Knit Pullover (Red)", "size": "L", "mat": "Viscose Rib Knit", "rate": "4.95★ (89)", "score": 9.4, "price": 903, "status": "Wishlist", "url": "https://www.savana.com/details/bow-knit-pullover-2376932"}, "s_visc_black": {"store": "Savana", "role": "Trousers", "name": "Straight Leg Pants (Black)", "size": "XL (31.1\" waist)", "mat": "Viscose Twill Woven", "rate": "4.90★ (10)", "score": 9.3, "price": 903, "status": "Wishlist", "url": "https://www.savana.com/details/straight-leg-pants-2244522"}, "s_choc_bag": {"store": "Savana", "role": "Bag", "name": "Texture Crossbody Bag (Chocolate)", "size": "One-Size", "mat": "Textured PU", "rate": "5.0★ (87)", "score": 9.4, "price": 495, "status": "Wishlist", "url": "https://www.savana.com/details/texture-crossbody-bag-2333112"}}, "LOOKS": [{"num": 1, "badge": "Signature Date · Kept", "badgeCls": "", "tags": ["evening"], "title": "Look 1 · Almora Evening Date Night", "occ": "Candlelit Hill Café & Sunset Walk · 2°C–8°C", "harmony": "Warm burgundy & ivory cream against moss-olive corduroy and black ribbed cotton—editorial contrast that pops in warm tungsten café lighting.", "him": {"img": "lookbook-assets/look1_almora_date.jpg", "note": "Structured hip-length olive 100% cotton corduroy jacket over a fitted black ribbed turtleneck + brown slim chinos.", "footwear": "Teakwood Brown Suede Chelsea Boots (UK 8)", "items": ["m_olive_cord", "m_black_turtle", "m_brown_chinos", "m_teak_boots"]}, "her": {"img": "lookbook-assets/gf_look1_almora_date.jpg", "note": "Square-neck ivory cable viscose knit dress opens the collarbone (ideal for heart face) beneath an open burgundy pea coat + khaki plaid scarf.", "footwear": "Pair off-Savana: Dark chocolate leather ankle boots + black fleece-lined thermal tights.", "items": ["s_burg_pea", "s_cable_dress", "s_plaid_scarf", "s_bow_saddle"]}}, {"num": 2, "badge": "Replaced & Upgraded", "badgeCls": "upgraded", "tags": ["upgraded", "day"], "title": "Look 2 · Bhimtal Lakeside Quiet Luxury", "occ": "Crisp Sunlit Lake Promenade & Boating · 12°C–18°C", "harmony": "Upgraded from basic flannel: tonal champagne, ivory & espresso-suede quiet luxury—light-reflecting creams brighten fair skin in crisp lakeside sun.", "him": {"img": "lookbook-assets/look2_bhimtal_lake_v2.jpg", "note": "Brown suede zip bomber jacket layered open over a cream wool-blend spread-collar sweater, beige relaxed cotton twill chinos & tan desert boots.", "footwear": "Red Tape Tan Leather Lace-Up Desert Boots (UK 8)", "items": ["m_suede_bomber", "m_fc_cream", "m_beige_chinos", "m_tan_desert"]}, "her": {"img": "lookbook-assets/gf_look2_bhimtal_lake_v2.jpg", "note": "Long champagne belted overcoat (XL for 18\" shoulders) over a soft beige viscose bow knit & matching viscose twill straight-leg pants (XL 31.1\" waist).", "footwear": "Pair off-Savana: Tan suede almond-toe Chelsea ankle boots + white bow shoulder bag.", "items": ["s_champ_coat", "s_bow_beige", "s_visc_beige", "s_white_bowbag"]}}, {"num": 3, "badge": "Ridge Classic · Kept", "badgeCls": "", "tags": ["day"], "title": "Look 3 · Zero Point Himalayan View", "occ": "Mountain Ridge Sightseeing · 8°C–16°C", "harmony": "Sand-khaki trench + monochrome black column for her paired with his brown canvas corduroy-collar jacket & off-white Johnny cable-knit.", "him": {"img": "lookbook-assets/look3_viewpoint_camel.jpg", "note": "Brown corduroy-collar 100% cotton canvas jacket + off-white Johnny cable-knit (V-line lengthens face) + beige cotton twill chinos.", "footwear": "Red Tape Tan Leather Lace-Up Desert Boots (UK 8)", "items": ["m_xyxx_canvas", "m_ether_johnny", "m_beige_chinos", "m_tan_desert"]}, "her": {"img": "lookbook-assets/gf_look3_viewpoint_trench.jpg", "note": "Scandinavian column formula: black Cotton Rib Top + Washed Black 31(L) Straight Jeans slim vertically under the flowing 43.7\" Khaki Trench & Camel Scarf.", "footwear": "Pair off-Savana: Dark espresso leather Chelsea boots + thermal ankle socks.", "items": ["s_khaki_trench", "s_lace_black", "s_black_jeans", "s_camel_scarf"]}}, {"num": 4, "badge": "Forest Trail · Kept", "badgeCls": "", "tags": ["day"], "title": "Look 4 · Naini–Almora Pine Trail", "occ": "Forest Drive & Pine-Needle Walks · 10°C–18°C", "harmony": "Earthy olive-cotton 3-layer stack meets vintage blue dropped-shoulder denim, cozy striped cardigan & crisp off-white wide-leg jeans.", "him": {"img": "lookbook-assets/look4_pine_trail.jpg", "note": "Olive 100% cotton denim jacket over open beige flannel & cream cotton henley, paired with olive cargo chinos.", "footwear": "Red Tape Taupe Leather Chelsea Boots (UK 8)", "items": ["m_olive_denim", "m_beige_flannel", "m_cream_henley", "m_olive_cargo", "m_taupe_boots"]}, "her": {"img": "lookbook-assets/gf_look4_pine_trail.jpg", "note": "Dropped-shoulder oversized denim easily fits chunky viscose cardigan sleeves with zero 18\" shoulder tightness; off-white wide-leg denim glows in forest light.", "footwear": "Pair off-Savana: Warm cream suede lifestyle sneakers + Burgundy Cotton Fedora Hat.", "items": ["s_oversized_denim", "s_blue_cardigan", "s_white_tee", "s_offwhite_jeans", "s_fedora"]}}, {"num": 5, "badge": "Café Edit · Kept", "badgeCls": "", "tags": ["day"], "title": "Look 5 · Misty Café & Market Chic", "occ": "Wooden Café Balcony & Mall Road · 6°C–16°C", "harmony": "Warm chocolate-brown, blush pink & buffalo-plaid cream-pine tones designed for cozy café balconies and local artisan markets.", "him": {"img": "lookbook-assets/look5_lodge_shacket.jpg", "note": "Heavyweight cream-black-brown plaid 100% cotton shacket over forest green ribbed cotton sweater & black straight jeans.", "footwear": "Kenneth Cole Beige Textured Leather Desert Boots (UK 8)", "items": ["m_plaid_shacket", "m_forest_knit", "m_black_jeans", "m_kc_beige_boots"]}, "her": {"img": "lookbook-assets/gf_look5_cafe_skirt.jpg", "note": "Asymmetric diagonal lapel on the brown biker pea coat breaks broad-shoulder symmetry; blush 100% Cotton blouse & A-line denim maxi skirt balance proportions.", "footwear": "Pair off-Savana: Dark brown almond-toe boots layered over black fleece leggings.", "items": ["s_brown_biker", "s_pink_blouse", "s_dark_skirt", "s_bow_saddle"]}}, {"num": 6, "badge": "Replaced & Upgraded", "badgeCls": "upgraded", "tags": ["upgraded", "evening"], "title": "Look 6 · Kasar Devi Golden Hour Burgundy", "occ": "Golden-Hour Sunset Ridge & Bonfire · 4°C–13°C", "harmony": "Upgraded from basic sweatshirt/flannel: rich wine-burgundy + sleek black & dark indigo denim catching warm golden-hour rim light on the ridge.", "him": {"img": "lookbook-assets/look6_kasar_sunset_v2.jpg", "note": "Deep burgundy 100% cotton crewneck pullover over crisp collar base, black pure-cotton straight jeans & sleek black leather Chelsea boots.", "footwear": "Kenneth Cole Black Leather Chelsea Boots (UK 8)", "items": ["m_burgundy_knit", "m_black_jeans", "m_kc_black_boots"]}, "her": {"img": "lookbook-assets/gf_look6_kasar_sunset_v2.jpg", "note": "Long burgundy belted cocoon overcoat (5.0★) over black lace-trimmed cotton rib top, dark-wash mermaid denim maxi skirt & Mikasa red brushed scarf.", "footwear": "Pair off-Savana: Dark espresso leather Chelsea boots over thermal tights.", "items": ["s_cocoon_burg", "s_lace_black", "s_mermaid_skirt", "s_red_scarf"]}}, {"num": 7, "badge": "New Look 7", "badgeCls": "newlook", "tags": ["new", "day"], "title": "Look 7 · Himalayan Road Trip & Pine Drive", "occ": "Scenic Highway Drive & Nainital Stopover · 10°C–18°C", "harmony": "Coordinated indigo-cotton denim jackets paired with cozy textured knits (oatmeal cable for him, jacquard V-neck for her) & black jeans.", "him": {"img": null, "swatches": [["Blue Cotton Denim", "#365880"], ["Oatmeal Cable Knit", "#d6ccb8"], ["Black Cotton Jeans", "#1c1e22"], ["Beige Desert Boots", "#c2aa8a"]], "note": "Classic blue 100% cotton denim jacket worn open over oatmeal cable-knit cotton sweater, black straight jeans & beige desert boots.", "footwear": "Kenneth Cole Beige Textured Leather Desert Boots (UK 8)", "items": ["m_blue_denim", "m_oatmeal_cable", "m_black_jeans", "m_kc_beige_boots"]}, "her": {"img": null, "swatches": [["Oversized Blue Denim", "#3d628c"], ["Jacquard V-Neck", "#8c7258"], ["Washed Black Denim", "#2b2d32"], ["Light Blue Tote", "#7a9cc2"]], "note": "100% Cotton oversized blue trucker jacket (5.0★, 782 rev) over soft viscose jacquard V-neck (lengthens heart face), washed-black cotton jeans & denim tote.", "footwear": "Pair off-Savana: Tan suede Chelsea ankle boots + thermal socks.", "items": ["s_blue_trucker", "s_jacquard_knit", "s_washed_black", "s_denim_tote"]}}, {"num": 8, "badge": "New Look 8", "badgeCls": "newlook", "tags": ["new", "day"], "title": "Look 8 · Jageshwar Heritage & Deodar Morning", "occ": "Ancient Stone Temple Courtyard & Forest Walk · 9°C–16°C", "harmony": "Warm rust-terracotta & cream cotton for him balanced by dusty-rose crochet viscose, embroidered dark-indigo denim & a soft knitted shawl for her.", "him": {"img": null, "swatches": [["Rust Cotton Overshirt", "#9c472d"], ["Cream Cotton Henley", "#ece6da"], ["Beige Twill Chinos", "#cbbba0"], ["Taupe Chelsea", "#8c7d70"]], "note": "Rust utility-pocket pure cotton overshirt worn open over a cream cotton henley, beige relaxed cotton twill chinos & taupe Chelsea boots.", "footwear": "Red Tape Taupe Leather Chelsea Boots (UK 8)", "items": ["m_rust_overshirt", "m_cream_henley", "m_beige_chinos", "m_taupe_boots"]}, "her": {"img": null, "swatches": [["Embroidered Dark Denim", "#26344a"], ["Dusty Pink Crochet", "#cfa0a8"], ["Medium Wash A-Line", "#4e6e91"], ["Grey-Pink Shawl", "#b5a6ab"]], "note": "Vintage embroidered cotton denim jacket over dusty-pink viscose crochet V-neck, button-front denim A-line maxi skirt & soft heart shawl.", "footwear": "Pair off-Savana: Tan suede ankle boots + warm thermal tights.", "items": ["s_emb_denim", "s_crochet_pink", "s_med_skirt", "s_heart_shawl"]}}, {"num": 9, "badge": "New Look 9", "badgeCls": "newlook", "tags": ["new", "evening"], "title": "Look 9 · Stargazing Terrace & Farewell Dinner", "occ": "Luxury Resort Blue-Hour Terrace Dinner · 2°C–7°C", "harmony": "Sharp monochrome black tailored overcoats for both—his all-black turtleneck power silhouette beside her tailored black coat with a pop of crimson bow knit.", "him": {"img": "lookbook-assets/look9_stargazing_dinner.jpg", "note": "Tailored black high-neck longline overcoat over black ribbed 100% cotton turtleneck, black straight cotton jeans & black leather Chelsea boots.", "footwear": "Kenneth Cole Black Leather Chelsea Boots (UK 8)", "items": ["m_black_overcoat", "m_black_turtle", "m_black_jeans", "m_kc_black_boots"]}, "her": {"img": null, "swatches": [["Black Overcoat", "#141518"], ["Crimson Bow Knit", "#9b222c"], ["Black Viscose Trousers", "#1c1e24"], ["Chocolate Bag", "#4f3428"]], "note": "Tailored black overcoat (4.95★, 560 rev) over crimson-red viscose rib bow pullover (lights up fair skin at night), black viscose twill trousers & chocolate crossbody.", "footwear": "Pair off-Savana: Sleek black leather pointed ankle boots.", "items": ["s_black_overcoat", "s_bow_red", "s_visc_black", "s_choc_bag"]}}]};
+    const ALL_ITEMS = { ...DATA.MYNTRA, ...DATA.SAVANA };
+
+    let currentView = 'couple';
+    let currentFilter = 'all';
+
+    function renderStats() {
+      const mSet = new Set(), sSet = new Set();
+      DATA.LOOKS.forEach(l => {
+        l.him.items.forEach(id => mSet.add(id));
+        l.her.items.forEach(id => sSet.add(id));
+      });
+      const mTotal = [...mSet].reduce((a, id) => a + ALL_ITEMS[id].price, 0);
+      const sTotal = [...sSet].reduce((a, id) => a + ALL_ITEMS[id].price, 0);
+
+      document.getElementById('statsGrid').innerHTML = `
+        <div class="stat-card">
+          <div class="stat-k">Coordinated Capsule</div>
+          <div class="stat-v">9 Couple Looks</div>
+          <div class="stat-s">Looks 2 &amp; 6 upgraded · 7–9 added</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-k">His Myntra Edit</div>
+          <div class="stat-v">${mSet.size} Pieces</div>
+          <div class="stat-s">Unique items ₹${mTotal.toLocaleString('en-IN')} · Wishlisted</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-k">Her Savana Edit</div>
+          <div class="stat-v">${sSet.size} Pieces</div>
+          <div class="stat-s">Unique items ₹${sTotal.toLocaleString('en-IN')} · Wishlisted</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-k">Safety &amp; Quality</div>
+          <div class="stat-v">4.25★ – 5.0★</div>
+          <div class="stat-s">Zero orders placed · Bag + Wishlist only</div>
+        </div>
+      `;
+    }
+
+    function renderPersonCol(side, personData, lookTitle) {
+      const isHim = side === 'him';
+      const items = personData.items.map(id => ALL_ITEMS[id]);
+      const sum = items.reduce((a, x) => a + x.price, 0);
+
+      let visualHtml = '';
+      if (personData.img) {
+        visualHtml = `
+          <div class="visual-box">
+            <img src="${personData.img}" alt="${lookTitle} (${isHim ? 'Him' : 'Her'})" loading="lazy"
+                 onclick="openLb('${personData.img}', '${lookTitle.replace(/'/g, "\'")} — ${isHim ? 'His Myntra Look' : 'Her Savana Look'}')" />
+            <span class="zoom-chip">Tap to zoom</span>
+          </div>`;
+      } else {
+        const swatches = (personData.swatches || []).map(([lbl, hex]) => `
+          <span class="swatch"><span class="swatch-dot" style="background:${hex}"></span>${lbl}</span>
+        `).join('');
+        const layers = items.slice(0, 4).map(it => `<div><strong>${it.role}:</strong> ${it.name}</div>`).join('');
+        visualHtml = `
+          <div class="moodboard-box">
+            <div class="mb-top">
+              <strong style="font-size:13px; color:var(--gold);">Editorial Palette &amp; Layer Stack</strong>
+              <span class="mb-badge">AI Render Pending (429 Quota)</span>
+            </div>
+            <div class="swatch-row">${swatches}</div>
+            <div class="mb-layers">${layers}</div>
+          </div>`;
+      }
+
+      const chipsHtml = items.map(it => {
+        const stCls = it.status.includes('Bag') ? 'bag' : 'wish';
+        return `
+          <a class="item-chip" href="${it.url}" target="_blank" rel="noopener">
+            <div class="chip-top">
+              <span class="chip-role">${it.role} · Size ${it.size}</span>
+              <span>${it.rate}</span>
+            </div>
+            <div class="chip-name">${it.name}</div>
+            <div class="chip-bottom">
+              <div class="chip-badges">
+                <span class="mini-pill">${it.mat}</span>
+                <span class="mini-pill score">${it.score}/10</span>
+                <span class="mini-pill ${stCls}">${it.status}</span>
+              </div>
+              <span class="chip-price">₹${it.price.toLocaleString('en-IN')}</span>
+            </div>
+          </a>`;
+      }).join('');
+
+      return `
+        <div class="person-col ${side}">
+          <div class="person-banner">
+            <span class="person-pill ${isHim ? 'pill-him' : 'pill-her'}">${isHim ? 'Him · Myntra' : 'Her · Savana'}</span>
+            <span class="person-subtotal">Combo: ₹${sum.toLocaleString('en-IN')}</span>
+          </div>
+          ${visualHtml}
+          <p class="style-note">${personData.note}</p>
+          <div class="footwear-note">${personData.footwear}</div>
+          <div class="chips-list">${chipsHtml}</div>
+        </div>`;
+    }
+
+    function renderLooks() {
+      const stack = document.getElementById('looksStack');
+      stack.innerHTML = '';
+      for (const look of DATA.LOOKS) {
+        if (currentFilter !== 'all' && !look.tags.includes(currentFilter)) continue;
+
+        const himSum = look.him.items.reduce((a, id) => a + ALL_ITEMS[id].price, 0);
+        const herSum = look.her.items.reduce((a, id) => a + ALL_ITEMS[id].price, 0);
+        const singleCol = currentView === 'him' || currentView === 'her';
+
+        const card = document.createElement('article');
+        card.className = 'couple-card';
+        card.innerHTML = `
+          <div class="couple-head">
+            <div class="couple-head-left">
+              <div class="look-num-row">
+                <span class="look-tag ${look.badgeCls}">${look.badge}</span>
+                <span style="font-size:12px; color:var(--muted);">${look.occ}</span>
+              </div>
+              <h2 class="couple-title">${look.title}</h2>
+            </div>
+            <div class="couple-head-right">
+              <div class="couple-budget">Couple Combo: ₹${(himSum + herSum).toLocaleString('en-IN')}</div>
+            </div>
+          </div>
+          <div class="couple-harmony"><strong>Couple Harmony:</strong> ${look.harmony}</div>
+          <div class="split-grid ${singleCol ? 'single-col' : ''}">
+            ${currentView !== 'her' ? renderPersonCol('him', look.him, look.title) : ''}
+            ${currentView !== 'him' ? renderPersonCol('her', look.her, look.title) : ''}
+          </div>`;
+        stack.appendChild(card);
+      }
+    }
+
+    function renderAuditTable(filter = 'all') {
+      const itemLooks = {};
+      DATA.LOOKS.forEach(l => {
+        l.him.items.forEach(id => { (itemLooks[id] = itemLooks[id] || []).push('L' + l.num); });
+        l.her.items.forEach(id => { (itemLooks[id] = itemLooks[id] || []).push('L' + l.num); });
+      });
+
+      const rows = Object.entries(ALL_ITEMS).filter(([id, it]) => {
+        if (filter === 'all') return true;
+        if (filter === 'Bag') return it.status.includes('Bag');
+        return it.store === filter;
+      });
+
+      document.getElementById('auditBody').innerHTML = rows.map(([id, it]) => `
+        <tr>
+          <td><span class="store-badge ${it.store === 'Myntra' ? 'store-myntra' : 'store-savana'}">${it.store}</span></td>
+          <td>${(itemLooks[id] || []).join(', ')}</td>
+          <td><a href="${it.url}" target="_blank" rel="noopener" style="color:var(--gold); text-decoration:underline;">${it.name}</a></td>
+          <td>${it.size}</td>
+          <td>${it.mat}</td>
+          <td>${it.rate}</td>
+          <td><strong>${it.score}/10</strong></td>
+          <td><strong>₹${it.price.toLocaleString('en-IN')}</strong></td>
+          <td><span class="mini-pill ${it.status.includes('Bag') ? 'bag' : 'wish'}">${it.status}</span></td>
+        </tr>
+      `).join('');
+    }
+
+    function setView(view, btn) {
+      currentView = view;
+      document.querySelectorAll('#viewPills .tab-btn').forEach(b => b.className = 'tab-btn');
+      if (view === 'him') btn.classList.add('active-him');
+      else if (view === 'her') btn.classList.add('active-her');
+      else btn.classList.add('active');
+
+      const looksEl = document.getElementById('looksStack');
+      const auditEl = document.getElementById('auditSection');
+      const filterRow = document.getElementById('filterPills');
+      if (view === 'audit') {
+        looksEl.classList.add('hidden');
+        filterRow.classList.add('hidden');
+        auditEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      } else {
+        looksEl.classList.remove('hidden');
+        filterRow.classList.remove('hidden');
+        renderLooks();
+      }
+    }
+
+    function setFilter(flt, btn) {
+      currentFilter = flt;
+      document.querySelectorAll('#filterPills .tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderLooks();
+    }
+
+    function filterTable(flt, btn) {
+      document.querySelectorAll('#auditSection .tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderAuditTable(flt);
+    }
+
+    function openLb(src, cap) {
+      document.getElementById('lbImg').src = src;
+      document.getElementById('lbCap').textContent = cap;
+      document.getElementById('lightbox').classList.add('open');
+    }
+    function closeLb() {
+      document.getElementById('lightbox').classList.remove('open');
+    }
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLb(); });
+
+    renderStats();
+    renderLooks();
+    renderAuditTable('all');
+  </script>
+</body>
+</html>
